@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVOLUXE - Toko Sepatu Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">⚡</div>
+            <span>EVOLUXE</span>
+        </div>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="products.html">Product</a>
+            <a href="aboutus.html">About Us</a>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒
+                <span class="cart-badge" id="cartBadge">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>Keranjang Belanja</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">Keranjang masih kosong</div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">Rp0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">CHECKOUT</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>EVOLUXE</h1>
+        <div class="hero-divider"></div>
+        <p class="hero-tagline">StepWithNature | EcoModernStyle | WalkYourWay</p>
+        <button class="shop-now-btn" onclick="scrollToProducts()">SHOP NOW</button>
+    </section>
+
+    <!-- Best Seller Section -->
+    <section id="products">
+        <h2>BEST SELLER</h2>
+        <div class="products-grid best-seller-grid">
+            <!-- Sepatu Sneakers -->
+            <div class="product-card">
+                <div class="product-image best-seller-image">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="Sepatu Sneakers">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Sepatu Sneakers</div>
+                    <div class="product-price">Rp712.500</div>
+                    <div class="product-options">
+                        <label>Ukuran:</label>
+                        <select id="size-sneakers">
+                            <option value="38">38</option>
+                            <option value="39">39</option>
+                            <option value="40">40</option>
+                            <option value="41">41</option>
+                            <option value="42">42</option>
+                            <option value="43">43</option>
+                            <option value="44">44</option>
+                        </select>
+                    </div>
+                    <div class="product-options">
+                        <label>Warna:</label>
+                        <div class="color-picker" id="color-sneakers">
+                            <div class="color-option" data-color="Hitam" style="background: #000000;"></div>
+                            <div class="color-option" data-color="Putih" style="background: #FFFFFF; border: 1px solid #ddd;"></div>
+                            <div class="color-option" data-color="Merah" style="background: #FF0000;"></div>
+                            <div class="color-option" data-color="Biru" style="background: #0000FF;"></div>
+                            <div class="color-option" data-color="Hijau" style="background: #00FF00;"></div>
+                            <div class="color-option" data-color="Cokelat" style="background: #8B4513;"></div>
+                            <div class="color-option" data-color="Abu-abu" style="background: #808080;"></div>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Sepatu Sneakers', 712500, 'size-sneakers', 'color-sneakers', 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100')">TAMBAH KE KERANJANG</button>
+                </div>
+            </div>
+
+            <!-- Sepatu Lari -->
+            <div class="product-card">
+                <div class="product-image best-seller-image">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400" alt="Sepatu Lari">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Sepatu Lari</div>
+                    <div class="product-price">Rp1.275.000</div>
+                    <div class="product-options">
+                        <label>Ukuran:</label>
+                        <select id="size-lari">
+                            <option value="38">38</option>
+                            <option value="39">39</option>
+                            <option value="40">40</option>
+                            <option value="41">41</option>
+                            <option value="42">42</option>
+                            <option value="43">43</option>
+                            <option value="44">44</option>
+                        </select>
+                    </div>
+                    <div class="product-options">
+                        <label>Warna:</label>
+                        <div class="color-picker" id="color-lari">
+                            <div class="color-option" data-color="Hitam" style="background: #000000;"></div>
+                            <div class="color-option" data-color="Putih" style="background: #FFFFFF; border: 1px solid #ddd;"></div>
+                            <div class="color-option" data-color="Merah" style="background: #FF0000;"></div>
+                            <div class="color-option" data-color="Biru" style="background: #0000FF;"></div>
+                            <div class="color-option" data-color="Hijau" style="background: #00FF00;"></div>
+                            <div class="color-option" data-color="Cokelat" style="background: #8B4513;"></div>
+                            <div class="color-option" data-color="Abu-abu" style="background: #808080;"></div>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Sepatu Lari', 1275000, 'size-lari', 'color-lari', 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=100')">TAMBAH KE KERANJANG</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommended Section -->
+    <section style="background: #f9f9f9;">
+        <h2>RECOMMENDED</h2>
+        <div class="products-grid recommended-grid">
+            <!-- Sepatu Basket -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=400" alt="Sepatu Basket">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Sepatu Basket</div>
+                    <div class="product-price">Rp1.725.000</div>
+                    <div class="product-options">
+                        <label>Ukuran:</label>
+                        <select id="size-basket">
+                            <option value="38">38</option>
+                            <option value="39">39</option>
+                            <option value="40">40</option>
+                            <option value="41">41</option>
+                            <option value="42">42</option>
+                            <option value="43">43</option>
+                            <option value="44">44</option>
+                        </select>
+                    </div>
+                    <div class="product-options">
+                        <label>Warna:</label>
+                        <div class="color-picker" id="color-basket">
+                            <div class="color-option" data-color="Hitam" style="background: #000000;"></div>
+                            <div class="color-option" data-color="Putih" style="background: #FFFFFF; border: 1px solid #ddd;"></div>
+                            <div class="color-option" data-color="Merah" style="background: #FF0000;"></div>
+                            <div class="color-option" data-color="Biru" style="background: #0000FF;"></div>
+                            <div class="color-option" data-color="Hijau" style="background: #00FF00;"></div>
+                            <div class="color-option" data-color="Cokelat" style="background: #8B4513;"></div>
+                            <div class="color-option" data-color="Abu-abu" style="background: #808080;"></div>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Sepatu Basket', 1725000, 'size-basket', 'color-basket', 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=100')">TAMBAH KE KERANJANG</button>
+                </div>
+            </div>
+
+            <!-- Sepatu Futsal -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=400" alt="Sepatu Futsal">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Sepatu Futsal</div>
+                    <div class="product-price">Rp637.500</div>
+                    <div class="product-options">
+                        <label>Ukuran:</label>
+                        <select id="size-futsal">
+                            <option value="38">38</option>
+                            <option value="39">39</option>
+                            <option value="40">40</option>
+                            <option value="41">41</option>
+                            <option value="42">42</option>
+                            <option value="43">43</option>
+                            <option value="44">44</option>
+                        </select>
+                    </div>
+                    <div class="product-options">
+                        <label>Warna:</label>
+                        <div class="color-picker" id="color-futsal">
+                            <div class="color-option" data-color="Hitam" style="background: #000000;"></div>
+                            <div class="color-option" data-color="Putih" style="background: #FFFFFF; border: 1px solid #ddd;"></div>
+                            <div class="color-option" data-color="Merah" style="background: #FF0000;"></div>
+                            <div class="color-option" data-color="Biru" style="background: #0000FF;"></div>
+                            <div class="color-option" data-color="Hijau" style="background: #00FF00;"></div>
+                            <div class="color-option" data-color="Cokelat" style="background: #8B4513;"></div>
+                            <div class="color-option" data-color="Abu-abu" style="background: #808080;"></div>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Sepatu Futsal', 637500, 'size-futsal', 'color-futsal', 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=100')">TAMBAH KE KERANJANG</button>
+                </div>
+            </div>
+
+            <!-- Sepatu Sepak Bola -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=400" alt="Sepatu Sepak Bola">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Sepatu Sepak Bola</div>
+                    <div class="product-price">Rp1.050.000</div>
+                    <div class="product-options">
+                        <label>Ukuran:</label>
+                        <select id="size-bola">
+                            <option value="38">38</option>
+                            <option value="39">39</option>
+                            <option value="40">40</option>
+                            <option value="41">41</option>
+                            <option value="42">42</option>
+                            <option value="43">43</option>
+                            <option value="44">44</option>
+                        </select>
+                    </div>
+                    <div class="product-options">
+                        <label>Warna:</label>
+                        <div class="color-picker" id="color-bola">
+                            <div class="color-option" data-color="Hitam" style="background: #000000;"></div>
+                            <div class="color-option" data-color="Putih" style="background: #FFFFFF; border: 1px solid #ddd;"></div>
+                            <div class="color-option" data-color="Merah" style="background: #FF0000;"></div>
+                            <div class="color-option" data-color="Biru" style="background: #0000FF;"></div>
+                            <div class="color-option" data-color="Hijau" style="background: #00FF00;"></div>
+                            <div class="color-option" data-color="Cokelat" style="background: #8B4513;"></div>
+                            <div class="color-option" data-color="Abu-abu" style="background: #808080;"></div>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Sepatu Sepak Bola', 1050000, 'size-bola', 'color-bola', 'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=100')">TAMBAH KE KERANJANG</button>
+                </div>
+            </div>
+
+            <!-- Sepatu Hiking -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400" alt="Sepatu Hiking">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Sepatu Hiking</div>
+                    <div class="product-price">Rp1.350.000</div>
+                    <div class="product-options">
+                        <label>Ukuran:</label>
+                        <select id="size-hiking">
+                            <option value="38">38</option>
+                            <option value="39">39</option>
+                            <option value="40">40</option>
+                            <option value="41">41</option>
+                            <option value="42">42</option>
+                            <option value="43">43</option>
+                            <option value="44">44</option>
+                        </select>
+                    </div>
+                    <div class="product-options">
+                        <label>Warna:</label>
+                        <div class="color-picker" id="color-hiking">
+                            <div class="color-option" data-color="Hitam" style="background: #000000;"></div>
+                            <div class="color-option" data-color="Putih" style="background: #FFFFFF; border: 1px solid #ddd;"></div>
+                            <div class="color-option" data-color="Merah" style="background: #FF0000;"></div>
+                            <div class="color-option" data-color="Biru" style="background: #0000FF;"></div>
+                            <div class="color-option" data-color="Hijau" style="background: #00FF00;"></div>
+                            <div class="color-option" data-color="Cokelat" style="background: #8B4513;"></div>
+                            <div class="color-option" data-color="Abu-abu" style="background: #808080;"></div>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Sepatu Hiking', 1350000, 'size-hiking', 'color-hiking', 'https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=100')">TAMBAH KE KERANJANG</button>
+                </div>
+            </div>
+
+            <!-- Sepatu Tactical -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=400" alt="Sepatu Tactical">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Sepatu Tactical</div>
+                    <div class="product-price">Rp1.312.500</div>
+                    <div class="product-options">
+                        <label>Ukuran:</label>
+                        <select id="size-tactical">
+                            <option value="38">38</option>
+                            <option value="39">39</option>
+                            <option value="40">40</option>
+                            <option value="41">41</option>
+                            <option value="42">42</option>
+                            <option value="43">43</option>
+                            <option value="44">44</option>
+                        </select>
+                    </div>
+                    <div class="product-options">
+                        <label>Warna:</label>
+                        <div class="color-picker" id="color-tactical">
+                            <div class="color-option" data-color="Hitam" style="background: #000000;"></div>
+                            <div class="color-option" data-color="Putih" style="background: #FFFFFF; border: 1px solid #ddd;"></div>
+                            <div class="color-option" data-color="Merah" style="background: #FF0000;"></div>
+                            <div class="color-option" data-color="Biru" style="background: #0000FF;"></div>
+                            <div class="color-option" data-color="Hijau" style="background: #00FF00;"></div>
+                            <div class="color-option" data-color="Cokelat" style="background: #8B4513;"></div>
+                            <div class="color-option" data-color="Abu-abu" style="background: #808080;"></div>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Sepatu Tactical', 1312500, 'size-tactical', 'color-tactical', 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=100')">TAMBAH KE KERANJANG</button>
+                </div>
+            </div>
+
+            <!-- Sepatu Pantofel -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=400" alt="Sepatu Pantofel">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Sepatu Pantofel</div>
+                    <div class="product-price">Rp862.500</div>
+                    <div class="product-options">
+                        <label>Ukuran:</label>
+                        <select id="size-pantofel">
+                            <option value="38">38</option>
+                            <option value="39">39</option>
+                            <option value="40">40</option>
+                            <option value="41">41</option>
+                            <option value="42">42</option>
+                            <option value="43">43</option>
+                            <option value="44">44</option>
+                        </select>
+                    </div>
+                    <div class="product-options">
+                        <label>Warna:</label>
+                        <div class="color-picker" id="color-pantofel">
+                            <div class="color-option" data-color="Hitam" style="background: #000000;"></div>
+                            <div class="color-option" data-color="Putih" style="background: #FFFFFF; border: 1px solid #ddd;"></div>
+                            <div class="color-option" data-color="Merah" style="background: #FF0000;"></div>
+                            <div class="color-option" data-color="Biru" style="background: #0000FF;"></div>
+                            <div class="color-option" data-color="Hijau" style="background: #00FF00;"></div>
+                            <div class="color-option" data-color="Cokelat" style="background: #8B4513;"></div>
+                            <div class="color-option" data-color="Abu-abu" style="background: #808080;"></div>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Sepatu Pantofel', 862500, 'size-pantofel', 'color-pantofel', 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=100')">TAMBAH KE KERANJANG</button>
+                </div>
+            </div>
+
+            <!-- Sepatu Loafers -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=400" alt="Sepatu Loafers">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Sepatu Loafers</div>
+                    <div class="product-price">Rp862.500</div>
+                    <div class="product-options">
+                        <label>Ukuran:</label>
+                        <select id="size-loafers">
+                            <option value="38">38</option>
+                            <option value="39">39</option>
+                            <option value="40">40</option>
+                            <option value="41">41</option>
+                            <option value="42">42</option>
+                            <option value="43">43</option>
+                            <option value="44">44</option>
+                        </select>
+                    </div>
+                    <div class="product-options">
+                        <label>Warna:</label>
+                        <div class="color-picker" id="color-loafers">
+                            <div class="color-option" data-color="Hitam" style="background: #000000;"></div>
+                            <div class="color-option" data-color="Putih" style="background: #FFFFFF; border: 1px solid #ddd;"></div>
+                            <div class="color-option" data-color="Merah" style="background: #FF0000;"></div>
+                            <div class="color-option" data-color="Biru" style="background: #0000FF;"></div>
+                            <div class="color-option" data-color="Hijau" style="background: #00FF00;"></div>
+                            <div class="color-option" data-color="Cokelat" style="background: #8B4513;"></div>
+                            <div class="color-option" data-color="Abu-abu" style="background: #808080;"></div>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Sepatu Loafers', 862500, 'size-loafers', 'color-loafers', 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=100')">TAMBAH KE KERANJANG</button>
+                </div>
+            </div>
+
+            <!-- Sepatu Boots -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1605812860427-4024433a70fd?w=400" alt="Sepatu Boots">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Sepatu Boots</div>
+                    <div class="product-price">Rp1.725.000</div>
+                    <div class="product-options">
+                        <label>Ukuran:</label>
+                        <select id="size-boots">
+                            <option value="38">38</option>
+                            <option value="39">39</option>
+                            <option value="40">40</option>
+                            <option value="41">41</option>
+                            <option value="42">42</option>
+                            <option value="43">43</option>
+                            <option value="44">44</option>
+                        </select>
+                    </div>
+                    <div class="product-options">
+                        <label>Warna:</label>
+                        <div class="color-picker" id="color-boots">
+                            <div class="color-option" data-color="Hitam" style="background: #000000;"></div>
+                            <div class="color-option" data-color="Putih" style="background: #FFFFFF; border: 1px solid #ddd;"></div>
+                            <div class="color-option" data-color="Merah" style="background: #FF0000;"></div>
+                            <div class="color-option" data-color="Biru" style="background: #0000FF;"></div>
+                            <div class="color-option" data-color="Hijau" style="background: #00FF00;"></div>
+                            <div class="color-option" data-color="Cokelat" style="background: #8B4513;"></div>
+                            <div class="color-option" data-color="Abu-abu" style="background: #808080;"></div>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Sepatu Boots', 1725000, 'size-boots', 'color-boots', 'https://images.unsplash.com/photo-1605812860427-4024433a70fd?w=100')">TAMBAH KE KERANJANG</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3>EVOLUXE</h3>
+                <p>StepWithNature</p>
+            </div>
+            <div class="footer-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.666426290604!2d106.8229671!3d-6.175392!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5d2e764b12d%3A0x3d2ad6e1e0e9bcc8!2sJakarta!5e0!3m2!1sen!2sid!4v1234567890" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div class="footer-social">
+                <h4>MEDIA SOSIAL</h4>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank">📷</a>
+                    <a href="https://linkedin.com" target="_blank">💼</a>
+                    <a href="https://facebook.com" target="_blank">📘</a>
+                </div>
+                <div class="footer-contact">
+                    <p>📱 +6212345678 (WhatsApp)</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
